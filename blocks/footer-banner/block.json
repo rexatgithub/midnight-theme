@@ -1,0 +1,14 @@
+{
+    "apiVersion": 2,
+    "name": "estatein/footer-banner",
+    "title": "Footer Banner",
+    "category": "layout",
+    "icon": "links",
+    "supports": {
+        "align": ["full"]
+    },
+    "acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	}
+}

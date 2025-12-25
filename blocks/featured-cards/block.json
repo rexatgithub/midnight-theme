@@ -1,0 +1,14 @@
+{
+    "apiVersion": 2,
+    "name": "estatein/featured-cards",
+    "title": "Featured Cards",
+    "category": "layout",
+    "icon": "links",
+    "supports": {
+        "align": ["full"]
+    },
+    "acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	}
+}

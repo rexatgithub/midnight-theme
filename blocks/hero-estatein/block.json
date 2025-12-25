@@ -1,0 +1,14 @@
+{
+    "apiVersion": 2,
+    "name": "estatein/hero",
+    "title": "Hero - Estatein",
+    "category": "layout",
+    "icon": "building",
+    "supports": {
+        "align": ["full"]
+    },
+    "acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	}
+}

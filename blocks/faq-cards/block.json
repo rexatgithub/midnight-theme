@@ -1,0 +1,14 @@
+{
+    "apiVersion": 2,
+    "name": "estatein/faq-cards",
+    "title": "FAQ Cards",
+    "category": "layout",
+    "icon": "links",
+    "supports": {
+        "align": ["full"]
+    },
+    "acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	}
+}

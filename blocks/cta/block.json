@@ -1,0 +1,14 @@
+{
+    "apiVersion": 2,
+    "name": "estatein/cta",
+    "title": "Call To Action Links",
+    "category": "layout",
+    "icon": "links",
+    "supports": {
+        "align": ["full"]
+    },
+    "acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	}
+}

@@ -1,0 +1,14 @@
+{
+    "apiVersion": 2,
+    "name": "estatein/review-cards",
+    "title": "Review Cards",
+    "category": "layout",
+    "icon": "links",
+    "supports": {
+        "align": ["full"]
+    },
+    "acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	}
+}
