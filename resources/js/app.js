@@ -158,10 +158,12 @@ document.addEventListener('DOMContentLoaded', function() {
         // On initial load, reload with correct per_page based on viewport
         function adjustInitialLoad() {
             const containers = document.querySelectorAll('.paginated-container');
+            console.log(containers);
             const isMobile = window.innerWidth < 768;
             
             // Only reload if we're on desktop (mobile already shows 1 item via CSS)
             if (!isMobile) {
+                console.log('mobile');
                 containers.forEach(container => {
                     const action = container.getAttribute('data-action');
                     fetchPosts(1, 3, action, container);

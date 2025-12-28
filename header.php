@@ -45,28 +45,7 @@
     <nav class="container mx-auto px-4 py-4">
         <div class="flex items-center justify-between relative">
             <!-- Logo - Left -->
-            <div class="flex items-center gap-3 flex-shrink-0">
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center gap-3">
-                    <div class="w-10 h-10 flex items-center justify-center overflow-hidden">
-                        <?php
-                        // Prefer the custom logo if set in the Customizer
-                        if ( function_exists( 'the_custom_logo' ) && has_custom_logo() ) {
-                            the_custom_logo();
-                        } else {
-                            // Fallback logo mark
-                            ?>
-                            <span class="text-2xl font-bold text-white leading-none">
-                                <?php echo strtoupper( mb_substr( get_bloginfo( 'name' ), 0, 1 ) ); ?>
-                            </span>
-                            <?php
-                        }
-                        ?>
-                    </div>
-                    <span class="text-xl font-semibold text-gray-100 hover:text-white transition-colors">
-                        <?php bloginfo('name'); ?>
-                    </span>
-                </a>
-            </div>
+            <?php include get_template_directory().'/components/logo.php'; ?>
 
             <!-- Desktop Navigation - Center -->
             <div class="hidden lg:flex items-center gap-6 absolute left-1/2 transform -translate-x-1/2">

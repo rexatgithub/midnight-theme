@@ -11,7 +11,12 @@
         $query = get_featured_properties($paged, $per_page);
 
         ob_start();
-        include get_template_directory().'/components/featured-properties/view.php';
+
+        echo card_item($query, 'components/featured-properties/property-card',[
+            'label' => 'View All Properties',
+            'link' => '/properties'
+        ]);
+
         wp_reset_postdata();
 
         wp_send_json_success([

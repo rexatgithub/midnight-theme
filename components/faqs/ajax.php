@@ -11,7 +11,12 @@
         $query = get_faqs($paged, $per_page);
 
         ob_start();
-        include get_template_directory().'/components/faqs/view.php';
+         
+        echo card_item($query, 'components/faqs/faq-card',[
+            'label' => 'View All FAQ\'s',
+            'link' => '/faq'
+        ]);
+
         wp_reset_postdata();
 
         wp_send_json_success([

@@ -75,4 +75,28 @@
     .section-subheader{
         @apply text-[18px] text-gray-60;
     }
+
+    .subscription-input{
+        @apply bg-transparent block text-white focus:outline-none;
+    }
+    
+    .subscription-input-wrapper{
+        @apply border border-lighter-gray flex items-center 
+        gap-2 px-[18px] py-[24px] rounded-[12px];
+    }
+
+    .subscription-send-icon{
+        @apply shrink-0 focus-within:relative ml-auto;
+    }
+
+    /* Contact Form Overwrites */
+    .wpcf7-response-output{
+        border: none !important;
+        color: #ffffff !important;
+    }
+
+
+    .footer-menu ul li{
+        @apply text-white mb-[20px];
+    }
 }

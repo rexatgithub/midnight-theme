@@ -11,7 +11,12 @@
         $query = get_reviews($paged, $per_page);
 
         ob_start();
-        include get_template_directory().'/components/reviews/view.php';
+
+        echo card_item($query, 'components/reviews/review-card',[
+            'label' => 'View All Testimonials',
+            'link' => '/reviews'
+        ]);
+
         wp_reset_postdata();
 
         wp_send_json_success([

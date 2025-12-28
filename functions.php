@@ -1,4 +1,11 @@
 <?php
+// Include AJAX handlers
+require_once __DIR__ . '/components/featured-properties/ajax.php';
+require_once __DIR__ . '/components/reviews/ajax.php';
+require_once __DIR__ . '/components/faqs/ajax.php';
+//Reusable component
+require_once __DIR__ .'/components/paginated-cards.php';
+require_once __DIR__ .'/components/card-item.php';
 
 // Theme Setup
 function midnight_theme_setup() {
@@ -19,7 +26,12 @@ function midnight_theme_setup() {
     
     // Register navigation menus
     register_nav_menus(array(
-        'primary' => __('Primary Menu', 'midnight'),
+        'primary' => __('Primary Menu'),
+        'home-menu' => __('Home Menu'),
+        'about-us-menu' => __('About Us Menu'),
+        'properties-menu' => __('Properties Menu'),
+        'services-menu' => __('Services Menu'),
+        'contact-us-menu' => __('Contact Us Menu')
     ));
 }
 add_action('after_setup_theme', 'midnight_theme_setup');
@@ -148,11 +160,6 @@ function midnight_default_menu($args) {
         echo '</ul>';
     }
 }
-
-// Include AJAX handlers
-require_once __DIR__ . '/components/featured-properties/ajax.php';
-require_once __DIR__ . '/components/reviews/ajax.php';
-require_once __DIR__ . '/components/faqs/ajax.php';
 
 add_action('init', function(){
     register_block_type(

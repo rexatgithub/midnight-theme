@@ -5,7 +5,10 @@ A custom WordPress theme built with a component-based architecture and modern de
 ## Prerequisites
 
 - **Advanced Custom Fields (ACF) Pro** - This theme uses ACF blocks. Make sure ACF Pro is installed and activated.
+Note that the license code is for [for evaluation purposes only and cant be use for production.](https://github.com/wordpress-premium/advanced-custom-fields-pro?tab=readme-ov-file#license-code)
 - **Node.js & npm** - Required for building assets
+- **Contact Form 7** - Required WP Plugin for input form.
+- **Social Icon** - Required WP Plugin for Social Media Icon
 
 ## Overview
 
