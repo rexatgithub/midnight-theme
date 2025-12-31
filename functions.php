@@ -6,6 +6,8 @@ require_once __DIR__ . '/components/faqs/ajax.php';
 //Reusable component
 require_once __DIR__ .'/components/paginated-cards.php';
 require_once __DIR__ .'/components/card-item.php';
+require_once __DIR__ .'/components/nav-walker/desktop.php';
+require_once __DIR__ .'/components/nav-walker/mobile.php';
 
 // Theme Setup
 function midnight_theme_setup() {
@@ -34,6 +36,7 @@ function midnight_theme_setup() {
         'contact-us-menu' => __('Contact Us Menu')
     ));
 }
+
 add_action('after_setup_theme', 'midnight_theme_setup');
 
 // Enqueue scripts and styles
@@ -71,73 +74,22 @@ add_action('wp_enqueue_scripts', function(){
     }
 });
 
-// Custom Navigation Walker for Desktop
-class Midnight_Nav_Walker extends Walker_Nav_Menu {
-    function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
-        $classes = empty($item->classes) ? array() : (array) $item->classes;
-        $classes[] = 'menu-item-' . $item->ID;
-        
-        $is_active = in_array('current-menu-item', $classes) || in_array('current-page-ancestor', $classes);
-        
-        $output .= '<li class="' . esc_attr(implode(' ', $classes)) . '">';
-        
-        $attributes = !empty($item->attr_title) ? ' title="' . esc_attr($item->attr_title) . '"' : '';
-        $attributes .= !empty($item->target) ? ' target="' . esc_attr($item->target) . '"' : '';
-        $attributes .= !empty($item->xfn) ? ' rel="' . esc_attr($item->xfn) . '"' : '';
-        $attributes .= !empty($item->url) ? ' href="' . esc_attr($item->url) . '"' : '';
-        
-        $link_class = 'text-gray-300 hover:text-white transition-colors';
-        if ($is_active) {
-            $link_class = 'btn-secondary px-4 py-2';
-        }
-        
-        $item_output = isset($args->before) ? $args->before : '';
-        $item_output .= '<a' . $attributes . ' class="' . $link_class . '">';
-        $item_output .= (isset($args->link_before) ? $args->link_before : '') . apply_filters('the_title', $item->title, $item->ID) . (isset($args->link_after) ? $args->link_after : '');
-        $item_output .= '</a>';
-        $item_output .= isset($args->after) ? $args->after : '';
-        
-        $output .= apply_filters('walker_nav_menu_start_el', $item_output, $item, $depth, $args);
-    }
-    
-    function end_el(&$output, $item, $depth = 0, $args = null) {
-        $output .= '</li>';
-    }
-}
+add_action('init', function(){
+    $blocks = [
+        'cta',
+        'featured-cards',
+        'hero-estatein',
+        'faq-cards',
+        'footer-banner'
+        'review-cards',
+    ];
 
-// Custom Navigation Walker for Mobile
-class Midnight_Mobile_Nav_Walker extends Walker_Nav_Menu {
-    function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
-        $classes = empty($item->classes) ? array() : (array) $item->classes;
-        $classes[] = 'menu-item-' . $item->ID;
-        
-        $is_active = in_array('current-menu-item', $classes) || in_array('current-page-ancestor', $classes);
-        
-        $output .= '<div class="' . esc_attr(implode(' ', $classes)) . '">';
-        
-        $attributes = !empty($item->attr_title) ? ' title="' . esc_attr($item->attr_title) . '"' : '';
-        $attributes .= !empty($item->target) ? ' target="' . esc_attr($item->target) . '"' : '';
-        $attributes .= !empty($item->xfn) ? ' rel="' . esc_attr($item->xfn) . '"' : '';
-        $attributes .= !empty($item->url) ? ' href="' . esc_attr($item->url) . '"' : '';
-        
-        $link_class = 'block text-gray-300 hover:text-white transition-colors py-2';
-        if ($is_active) {
-            $link_class = 'block btn-secondary px-4 py-2';
-        }
-        
-        $item_output = isset($args->before) ? $args->before : '';
-        $item_output .= '<a' . $attributes . ' class="' . $link_class . '">';
-        $item_output .= (isset($args->link_before) ? $args->link_before : '') . apply_filters('the_title', $item->title, $item->ID) . (isset($args->link_after) ? $args->link_after : '');
-        $item_output .= '</a>';
-        $item_output .= isset($args->after) ? $args->after : '';
-        
-        $output .= apply_filters('walker_nav_menu_start_el', $item_output, $item, $depth, $args);
+    foreach ($blocks as $block) {
+        register_block_type(
+            __DIR__ .'/blocks/'. $block,
+        );.
     }
-    
-    function end_el(&$output, $item, $depth = 0, $args = null) {
-        $output .= '</div>';
-    }
-}
+});
 
 // Default menu fallback - outputs basic menu structure
 function midnight_default_menu($args) {
@@ -160,29 +112,3 @@ function midnight_default_menu($args) {
         echo '</ul>';
     }
 }
-
-add_action('init', function(){
-    register_block_type(
-        __DIR__ .'/blocks/hero-estatein',
-    );
-
-    register_block_type(
-        __DIR__ .'/blocks/cta',
-    );
-
-    register_block_type(
-        __DIR__.'/blocks/featured-cards'
-    );
-
-    register_block_type(
-        __DIR__.'/blocks/review-cards'
-    );
-
-    register_block_type(
-        __DIR__ .'/blocks/faq-cards'
-    );
-
-    register_block_type(
-        __DIR__ .'/blocks/footer-banner',
-    );
-});

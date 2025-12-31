@@ -55,7 +55,7 @@
                     'container' => false,
                     'menu_class' => 'flex items-center gap-6',
                     'fallback_cb' => 'midnight_default_menu',
-                    'walker' => new Midnight_Nav_Walker()
+                    'walker' => new Desktop_Nav_Walker()
                 ));
                 ?>
             </div>
@@ -89,7 +89,7 @@
                 'container' => false,
                 'menu_class' => 'flex flex-col gap-4 mt-4',
                 'fallback_cb' => 'midnight_default_menu',
-                'walker' => new Midnight_Mobile_Nav_Walker()
+                'walker' => new Mobile_Nav_Walker()
             ));
             ?>
             <a href="<?php echo esc_url(home_url('/contact')); ?>" 
